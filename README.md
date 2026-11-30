@@ -6,13 +6,15 @@ A search-based tool to assess and improve oracles in the form of Java Assertions
 ---
 ## How to run:
 
-Run run.sh file from command line with the following parameters:
+Requirements: JDK 1.8 (`java` and `javac` on the `PATH`) and `bash`, on Linux or macOS.
+
+Run run.sh file with `bash` from the root folder of this repository, with the following parameters (in this order):
 
 1. Java class name
 
-2. Method name
+2. Source code location (relative to the repository root)
 
-3. Source code location
+3. Method name
 ---
 ## Examples
 
