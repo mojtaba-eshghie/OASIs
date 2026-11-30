@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/bin/bash
 
 #  FPInstrumentation.sh
 #  
@@ -32,23 +32,23 @@ mkdir -p $root_dir/$d/;
 mkdir -p $root_dir/$d/src/;
 mkdir -p $root_dir/$d/bin/;
 
-cp -R $root_dir/$src_location/ $root_dir/$d/src/;
-cp -R $root_dir/$bin_location/ $root_dir/$d/bin/;
+cp -R $root_dir/$src_location/. $root_dir/$d/src/;
+cp -R $root_dir/$bin_location/. $root_dir/$d/bin/;
 
-cp -R $root_dir/$src_location/ $root_dir/$d/;
-cp -R $root_dir/$bin_location/ $root_dir/$d/;
+cp -R $root_dir/$src_location/. $root_dir/$d/;
+cp -R $root_dir/$bin_location/. $root_dir/$d/;
 
 new_src_location=$root_dir/$d/src/;
 new_bin_location=$root_dir/$d/bin/;
 
 #rm -r $bin_location/$classname_path.class;
-javac -cp $new_bin_location -d $new_bin_location $new_src_location/$classname_path.java;
+javac -cp $new_bin_location -sourcepath $new_src_location -d $new_bin_location $new_src_location/$classname_path.java;
 line_list="$(java -jar $root_dir/tools/fp.jar $new_src_location/$classname_path.java $target_method)";
 
 cp $new_src_location/$classname_path.java $root_dir/output/FP/$class_name/$d/instrumented/$class_name.java;
 
 #rm -r $bin_location/$classname_path.class;
-javac -cp $new_bin_location -d $new_bin_location $new_src_location/$classname_path.java;
+javac -cp $new_bin_location -sourcepath $new_src_location -d $new_bin_location $new_src_location/$classname_path.java;
 
 cd $root_dir/output/FP/$class_name/$d/;
 #$root_dir/FP/$class_name/$d/evo.txt
@@ -62,7 +62,7 @@ test="_"$target_method"_Test.java";
 scaffolding="_"$target_method"_Test_scaffolding.java";
 
 #rm -f $bin_location/$classname_path.class;
-javac -cp $new_bin_location -d $new_bin_location $new_src_location/$classname_path.java;
+javac -cp $new_bin_location -sourcepath $new_src_location -d $new_bin_location $new_src_location/$classname_path.java;
 
 if [[ ($evo_output != *"Generated 0"*)  && ($evo_output == *"Resulting test suite"*) ]]; then
     cp $root_dir/output/FP/$class_name/$d/evosuite-tests/$classname_path$test $root_dir/$src_location/$classname_path$test;
@@ -79,12 +79,12 @@ else
         #rm -r $bin_location/$classname_path.class;
         rm -r $root_dir/$d/bin/$classname_path.class;
         rm -r $root_dir/$d/src/$classname_path.java;
-        cp -R $root_dir/$src_location $root_dir/$d/src/;
-        cp -R $root_dir/$bin_location $root_dir/$d/bin/;
+        cp -R $root_dir/$src_location/. $root_dir/$d/src/;
+        cp -R $root_dir/$bin_location/. $root_dir/$d/bin/;
 
 
-        cp -R $root_dir/$src_location $root_dir/$d/;
-        cp -R $root_dir/$bin_location $root_dir/$d/;
+        cp -R $root_dir/$src_location/. $root_dir/$d/;
+        cp -R $root_dir/$bin_location/. $root_dir/$d/;
 
         new_src_location=$root_dir/$d/src/;
         new_bin_location=$root_dir/$d/bin/;
@@ -98,7 +98,7 @@ else
         #echo ${line_array[1]}
         #rm -r $bin_location/$classname_path.class;
         cp $new_src_location/$classname_path.java $root_dir/output/FN/$class_name/$d/instrumented/$class_name.java;
-        javac -cp $new_bin_location -d $new_bin_location $new_src_location/$classname_path.java;
+        javac -cp $new_bin_location -sourcepath $new_src_location -d $new_bin_location $new_src_location/$classname_path.java;
 
         cd $root_dir/output/FN/$class_name/$d/;
 
@@ -113,7 +113,7 @@ evo_fn_output="$(java -jar $evosuite_location -generateTests -Dsearch_budget=225
         cp $root_dir/output/FN/$class_name/$d/evosuite-tests/$classname_path$scaffolding $root_dir/$src_location/$classname_path$scaffolding;
 
         #rm -f $bin_location/$classname_path.class;
-        javac -cp $new_bin_location -d $new_bin_location $new_src_location/$classname_path.java;
+        javac -cp $new_bin_location -sourcepath $new_src_location -d $new_bin_location $new_src_location/$classname_path.java;
 
         if [[ ($evo_fn_output != *"Generated 0"*) && ($evo_fn_output == *"Resulting test suite"*) ]]; then
             echo "False Negative Detected!"
